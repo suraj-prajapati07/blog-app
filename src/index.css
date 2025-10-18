@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Defining custom properties for light and dark mode */
+/* Include the custom css variables in tailwind.config.js for ease of access */
+/*
+:root{
+  --background-color : #fff;
+  --text-color: black;
+}
+  
+[data-theme='Dark']{
+  background-color : #01090c;
+  color: white;
+}
+*/
+body{
+  font-family: 'Inter', sans-serif;
+}
+
+/* --For spinner----- */
+.loader{
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: block;
+  margin:15px auto;
+  position: relative;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+.loader::after,
+.loader::before {
+  content: '';  
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #FF3D00;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, 50%);
+  border-radius: 50%;
+}
+.loader::before {
+  left: auto;
+  right: 0;
+  background: green;
+  transform: translate(50%, 100%);
+}
+
+@keyframes rotation {
+0% {
+  transform: rotate(0deg);
+}
+100% {
+  transform: rotate(360deg);
+}
+}
